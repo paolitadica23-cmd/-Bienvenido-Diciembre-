@@ -1,0 +1,99 @@
+<!-- ===== MENSAJE DE DICIEMBRE (inicio) ===== -->
+<section class="dic-mensaje" id="mensaje-diciembre">
+  <div class="dic-nieve" aria-hidden="true"></div>
+
+  <ul class="dic-luces" aria-hidden="true">
+    <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+  </ul>
+
+  <div class="dic-tarjeta">
+    <div class="dic-estrella" aria-hidden="true">★</div>
+    <p class="dic-sub">1 de diciembre</p>
+    <h2 class="dic-titulo">¡Bienvenido, Diciembre!</h2>
+
+    <p class="dic-texto">
+      Empiezo este mes con el corazón lleno de <strong>gratitud</strong>.
+      Gracias, Dios, por cada bendición recibida este año, por las puertas
+      que se abrieron y también por las que se cerraron para protegerme.
+    </p>
+    <p class="dic-texto">
+      Gracias por <strong>mi familia</strong>, que es mi raíz y mi refugio,
+      y por cada <strong>persona que está en mi vida</strong>: los que me
+      acompañan, me impulsan y me enseñan a ser mejor cada día.
+    </p>
+    <p class="dic-texto">
+      Que este diciembre llegue con paz, unión, abrazos sinceros y mesas
+      llenas de alegría. ✨ ¡Que sea el mes más bonito del año! ✨
+    </p>
+
+    <div class="dic-iconos" aria-hidden="true">🎄 ❤️ 🙏 🎁 ⭐</div>
+    <p class="dic-firma">Con amor, Angie Paola</p>
+  </div>
+</section>
+
+<style>
+  .dic-mensaje{
+    position:relative; overflow:hidden; padding:80px 20px 60px;
+    background:radial-gradient(ellipse at top,#1b3a6b 0%,#0b1630 60%,#060c1c 100%);
+    font-family:Georgia,"Times New Roman",serif; text-align:center;
+  }
+  /* Luces navideñas */
+  .dic-luces{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;
+    margin:0;padding:0 10px;list-style:none;border-top:3px solid #2c2c2c;z-index:2}
+  .dic-luces li{width:14px;height:24px;border-radius:50%;margin-top:6px;
+    animation:dic-brillo 1.2s infinite alternate}
+  .dic-luces li:nth-child(4n+1){background:#ff3b3b;--c:#ff3b3b}
+  .dic-luces li:nth-child(4n+2){background:#ffd93b;--c:#ffd93b;animation-delay:.3s}
+  .dic-luces li:nth-child(4n+3){background:#3bff7a;--c:#3bff7a;animation-delay:.6s}
+  .dic-luces li:nth-child(4n+4){background:#3bc4ff;--c:#3bc4ff;animation-delay:.9s}
+  @keyframes dic-brillo{from{opacity:.35;box-shadow:none}
+    to{opacity:1;box-shadow:0 4px 18px 4px var(--c)}}
+
+  /* Nieve */
+  .dic-nieve{position:absolute;inset:0;pointer-events:none;z-index:1;
+    background-image:
+      radial-gradient(3px 3px at 20px 30px,#fff,transparent),
+      radial-gradient(2px 2px at 80px 120px,#fff,transparent),
+      radial-gradient(3px 3px at 150px 60px,#fff,transparent),
+      radial-gradient(2px 2px at 220px 160px,#fff,transparent),
+      radial-gradient(3px 3px at 290px 90px,#fff,transparent);
+    background-size:300px 200px; animation:dic-caer 9s linear infinite; opacity:.8}
+  @keyframes dic-caer{from{background-position:0 0}to{background-position:60px 400px}}
+
+  /* Tarjeta */
+  .dic-tarjeta{position:relative;z-index:3;max-width:720px;margin:0 auto;
+    padding:45px 35px;border-radius:24px;
+    background:rgba(255,255,255,.08);backdrop-filter:blur(6px);
+    border:2px solid rgba(255,215,0,.55);
+    box-shadow:0 0 40px rgba(255,215,0,.25),inset 0 0 30px rgba(255,255,255,.05);
+    animation:dic-aparecer 1.2s ease-out both}
+  @keyframes dic-aparecer{from{opacity:0;transform:translateY(40px) scale(.95)}
+    to{opacity:1;transform:none}}
+
+  .dic-estrella{font-size:3rem;color:#ffd700;text-shadow:0 0 25px #ffd700;
+    animation:dic-girar 4s ease-in-out infinite}
+  @keyframes dic-girar{50%{transform:scale(1.25) rotate(20deg)}}
+
+  .dic-sub{margin:5px 0 0;color:#9fd3ff;letter-spacing:4px;text-transform:uppercase;font-size:.9rem}
+  .dic-titulo{margin:10px 0 25px;font-size:clamp(2rem,6vw,3.6rem);line-height:1.1;
+    background:linear-gradient(90deg,#ffd700,#fff4b0,#ff4d4d,#ffd700);background-size:300% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:dic-dorado 5s linear infinite;
+    filter:drop-shadow(0 0 12px rgba(255,215,0,.5))}
+  @keyframes dic-dorado{to{background-position:300% center}}
+
+  .dic-texto{color:#f3f6ff;font-size:1.15rem;line-height:1.75;margin:0 0 16px}
+  .dic-texto strong{color:#ffd700}
+  .dic-iconos{font-size:2rem;margin:20px 0 10px;letter-spacing:10px;
+    animation:dic-flotar 3s ease-in-out infinite}
+  @keyframes dic-flotar{50%{transform:translateY(-8px)}}
+  .dic-firma{color:#ff8a8a;font-style:italic;font-size:1.2rem;margin:0}
+
+  @media (max-width:600px){
+    .dic-tarjeta{padding:35px 20px}
+    .dic-texto{font-size:1rem}
+    .dic-luces li:nth-child(n+11){display:none}
+  }
+</style>
+<!-- ===== MENSAJE DE DICIEMBRE (fin) ===== -->
