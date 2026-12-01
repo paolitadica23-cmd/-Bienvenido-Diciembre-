@@ -27,6 +27,23 @@
       llenas de alegría. ✨ ¡Que sea el mes más bonito del año! ✨
     </p>
 
+    <!-- ===== REGALO INTERACTIVO CON VERSÍCULO ===== -->
+    <div class="dic-regalo-zona">
+      <button type="button" class="dic-regalo" id="dicRegalo" aria-label="Abrir regalo con un versículo de la Biblia">
+        <span class="dic-tapa"></span>
+        <span class="dic-caja"></span>
+        <span class="dic-moño">🎀</span>
+      </button>
+      <p class="dic-toca" id="dicToca">👆 Toca aquí, hay un mensaje de Dios para ti</p>
+
+      <div class="dic-versiculo" id="dicVersiculo" aria-live="polite">
+        <p class="dic-v-label">📖 Palabra para ti</p>
+        <p class="dic-v-texto" id="dicVTexto"></p>
+        <p class="dic-v-cita" id="dicVCita"></p>
+        <button type="button" class="dic-otro" id="dicOtro">✨ Recibir otro versículo</button>
+      </div>
+    </div>
+
     <div class="dic-iconos" aria-hidden="true">🎄 ❤️ 🙏 🎁 ⭐</div>
     <p class="dic-firma">Con amor, Angie Paola</p>
   </div>
@@ -85,6 +102,50 @@
 
   .dic-texto{color:#f3f6ff;font-size:1.15rem;line-height:1.75;margin:0 0 16px}
   .dic-texto strong{color:#ffd700}
+
+  /* ===== Regalo ===== */
+  .dic-regalo-zona{margin:30px 0 10px;position:relative}
+  .dic-regalo{position:relative;width:120px;height:120px;margin:0 auto;display:block;
+    background:none;border:0;cursor:pointer;padding:0;
+    animation:dic-saltito 1.6s ease-in-out infinite}
+  .dic-regalo:focus-visible{outline:3px dashed #ffd700;outline-offset:8px;border-radius:12px}
+  @keyframes dic-saltito{0%,100%{transform:translateY(0) rotate(0)}
+    20%{transform:translateY(-10px) rotate(-4deg)}40%{transform:translateY(0) rotate(4deg)}60%{transform:rotate(0)}}
+  .dic-caja{position:absolute;bottom:0;left:10px;width:100px;height:75px;border-radius:6px;
+    background:linear-gradient(90deg,#d62828 0 42%,#ffd700 42% 58%,#d62828 58%);
+    box-shadow:0 8px 25px rgba(214,40,40,.5)}
+  .dic-tapa{position:absolute;bottom:72px;left:2px;width:116px;height:26px;border-radius:6px;z-index:2;
+    background:linear-gradient(90deg,#b71c1c 0 43%,#ffd700 43% 57%,#b71c1c 57%);
+    transition:transform .7s cubic-bezier(.5,-0.4,.5,1.4)}
+  .dic-moño{position:absolute;bottom:88px;left:50%;transform:translateX(-50%);font-size:2.2rem;z-index:3;
+    transition:transform .7s cubic-bezier(.5,-0.4,.5,1.4)}
+  .dic-regalo.abierto{animation:none;cursor:default}
+  .dic-regalo.abierto .dic-tapa{transform:translate(40px,-60px) rotate(35deg)}
+  .dic-regalo.abierto .dic-moño{transform:translate(10px,-90px) rotate(25deg)}
+  .dic-toca{color:#ffe98a;font-size:1.05rem;margin:14px 0 0;animation:dic-parpadeo 1.4s infinite}
+  @keyframes dic-parpadeo{50%{opacity:.4}}
+
+  /* ===== Versículo ===== */
+  .dic-versiculo{max-height:0;opacity:0;overflow:hidden;transform:scale(.9);
+    transition:max-height .9s ease,opacity .8s ease .2s,transform .8s ease .2s}
+  .dic-versiculo.visible{max-height:600px;opacity:1;transform:none}
+  .dic-versiculo > *{margin-left:auto;margin-right:auto}
+  .dic-v-label{color:#9fd3ff;letter-spacing:3px;text-transform:uppercase;font-size:.85rem;margin:20px 0 8px}
+  .dic-v-texto{max-width:560px;color:#fff;font-size:1.35rem;line-height:1.6;font-style:italic;margin:0 auto 12px;
+    padding:22px 24px;border-radius:18px;background:linear-gradient(135deg,rgba(255,215,0,.18),rgba(255,77,77,.12));
+    border-left:5px solid #ffd700;text-shadow:0 0 10px rgba(255,215,0,.35);transition:opacity .4s}
+  .dic-v-cita{color:#ffd700;font-weight:bold;font-size:1.05rem;margin:0 0 18px}
+  .dic-otro{font-family:inherit;font-size:1rem;color:#0b1630;background:linear-gradient(90deg,#ffd700,#fff1a8);
+    border:0;border-radius:30px;padding:12px 26px;cursor:pointer;font-weight:bold;
+    box-shadow:0 0 18px rgba(255,215,0,.55);transition:transform .2s}
+  .dic-otro:hover{transform:scale(1.07)}
+
+  /* Destellos al abrir */
+  .dic-chispa{position:absolute;top:60px;left:50%;pointer-events:none;font-size:1.4rem;z-index:5;
+    animation:dic-explota 1.4s ease-out forwards}
+  @keyframes dic-explota{from{transform:translate(-50%,0) scale(.4);opacity:1}
+    to{transform:translate(calc(-50% + var(--x)),var(--y)) scale(1.2) rotate(var(--r));opacity:0}}
+
   .dic-iconos{font-size:2rem;margin:20px 0 10px;letter-spacing:10px;
     animation:dic-flotar 3s ease-in-out infinite}
   @keyframes dic-flotar{50%{transform:translateY(-8px)}}
@@ -93,7 +154,78 @@
   @media (max-width:600px){
     .dic-tarjeta{padding:35px 20px}
     .dic-texto{font-size:1rem}
+    .dic-v-texto{font-size:1.1rem;padding:18px}
     .dic-luces li:nth-child(n+11){display:none}
   }
 </style>
+
+<script>
+(function(){
+  // Versículos (Reina-Valera 1909)
+  var versiculos = [
+    ["Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.", "Jeremías 29:11"],
+    ["Jehová te bendiga, y te guarde: Haga resplandecer Jehová su rostro sobre ti, y haya de ti misericordia: Jehová alce a ti su rostro, y ponga en ti paz.", "Números 6:24-26"],
+    ["Es por la misericordia de Jehová que no somos consumidos, porque nunca decayeron sus misericordias. Nuevas son cada mañana; grande es tu fidelidad.", "Lamentaciones 3:22-23"],
+    ["Este es el día que hizo Jehová: Nos gozaremos y alegraremos en él.", "Salmos 118:24"],
+    ["Jehová es mi pastor; nada me faltará.", "Salmos 23:1"],
+    ["Alabad a Jehová, porque es bueno; porque para siempre es su misericordia.", "Salmos 107:1"],
+    ["Dad gracias en todo; porque esta es la voluntad de Dios para con vosotros en Cristo Jesús.", "1 Tesalonicenses 5:18"],
+    ["Yo y mi casa serviremos a Jehová.", "Josué 24:15"],
+    ["Porque un niño nos es nacido, hijo nos es dado; y el principado sobre su hombro: y llamaráse su nombre Admirable, Consejero, Dios fuerte, Padre eterno, Príncipe de paz.", "Isaías 9:6"],
+    ["No temáis; porque he aquí os doy nuevas de gran gozo, que será para todo el pueblo: Que os ha nacido hoy, en la ciudad de David, un Salvador, que es Cristo el Señor.", "Lucas 2:10-11"]
+  ];
+
+  var regalo = document.getElementById("dicRegalo");
+  var toca   = document.getElementById("dicToca");
+  var caja   = document.getElementById("dicVersiculo");
+  var texto  = document.getElementById("dicVTexto");
+  var cita   = document.getElementById("dicVCita");
+  var otro   = document.getElementById("dicOtro");
+  var zona   = regalo.parentNode;
+
+  // El primero es el "versículo del día" (cambia según la fecha)
+  var actual = new Date().getDate() % versiculos.length;
+
+  function mostrar(i){
+    texto.style.opacity = 0;
+    setTimeout(function(){
+      texto.textContent = "“" + versiculos[i][0] + "”";
+      cita.textContent  = "— " + versiculos[i][1] + " (RV 1909)";
+      texto.style.opacity = 1;
+    }, 250);
+  }
+
+  function chispas(){
+    var simbolos = ["✨","⭐","💛","🎉","❄️","❤️"];
+    for (var k = 0; k < 18; k++){
+      var s = document.createElement("span");
+      s.className = "dic-chispa";
+      s.textContent = simbolos[k % simbolos.length];
+      var ang = Math.random() * Math.PI * 2, dist = 80 + Math.random() * 120;
+      s.style.setProperty("--x", Math.cos(ang) * dist + "px");
+      s.style.setProperty("--y", Math.sin(ang) * dist - 40 + "px");
+      s.style.setProperty("--r", (Math.random() * 360) + "deg");
+      zona.appendChild(s);
+      setTimeout((function(el){ return function(){ el.remove(); }; })(s), 1500);
+    }
+  }
+
+  regalo.addEventListener("click", function(){
+    if (regalo.classList.contains("abierto")) return;
+    regalo.classList.add("abierto");
+    toca.style.display = "none";
+    chispas();
+    mostrar(actual);
+    setTimeout(function(){ caja.classList.add("visible"); }, 400);
+  });
+
+  otro.addEventListener("click", function(){
+    var nuevo;
+    do { nuevo = Math.floor(Math.random() * versiculos.length); } while (nuevo === actual);
+    actual = nuevo;
+    chispas();
+    mostrar(actual);
+  });
+})();
+</script>
 <!-- ===== MENSAJE DE DICIEMBRE (fin) ===== -->
